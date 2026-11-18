@@ -64,8 +64,7 @@ df_full = df_full %>%
 df_full = df_full %>%
   relocate(language_code, language_name, ISO6393, macroarea, glottocode, latitude, longitude, aes, classification, family)
 
-df_full %>%
-  filter(ISO6393 == "lav")
+
 # export data
 write_csv(df_full, "data/final_dataset/language_data.csv")
 
