@@ -3,3 +3,9 @@
 .RData
 .Ruserdata
 data/raw/asjp_database.rds
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
