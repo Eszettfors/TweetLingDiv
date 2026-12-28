@@ -63,9 +63,7 @@ df_diversity %>%
 
 # more tweets are positively associated with richness
 # more tweets are negatively associated with abundance weighted measures
-
-
-# 
+ 
 get_rank_plot = function(data = df_diversity, measure_x = richness, measure_y = exp_shannon, y = 2021, k = 20){
   # function that takes a year and two diversity measures and plots the rank changes, labeling the top k rank changers
   
@@ -115,6 +113,7 @@ df_diversity_21_rank %>%
 # exp shannon
 df_diversity_21_rank %>%
   arrange(-exp_shannon)
+
 # european countries and Uzbekistan as a runnerup
 top_langs_tree(country = "Uzbekistan", year = 2021) # again, Indonesian occuring; Uzbek is probably turkmen classified as Turkish
 
@@ -135,22 +134,6 @@ get_rank_plot(measure_x = exp_shannon, measure_y = div_q_1)
 # european countries are perceived as less diverse: e.g. because indo european languages are somewhat similar to english
 # African, North American and Oceanian countries are perceived as more diverse
 top_langs_tree(country = "Poland", year = 2021)
-
-
-# are countries getting more or less diverse with time?
-
-# filter more than 200
-df_diversity_ts = df_diversity %>%
-  filter(tot_tweets > 100)
-
-Desc(df_diversity_ts$richness)
-df_diversity_ts %>%
-  ggplot(aes(y = richness, x = as.factor(year))) + 
-  geom_boxplot()
-# drop in median richness for 2019; makes sense since the number of tweets are lower for 2010, and there is an association
-# between number of tweets and richness
-
-Desc(df_diversity_ts$exp_shannon)
 
 
 
