@@ -7,10 +7,13 @@ source("dataset_creation/diversity_measures/asjp_get_similarity.R")
 df_tweets = read_csv("data/final_dataset/n_tweets_country_year_language.csv")
 df_langs = read_csv("data/final_dataset/language_data.csv")
 
+df_tweets = df_tweets %>%
+  mutate(country_code = ifelse(is.na(country_code), "NA", country_code))
+
 # add ISO6393 codes to twitter data
 df_tweets = df_langs %>%
   select(language_code, ISO6393, language_name) %>%
-  right_join(df_tweets, join_by(language_code))
+  right_join(df_tweets, join_by(language_code, ISO6393))
 
 # fix namibia
 df_tweets %>%
