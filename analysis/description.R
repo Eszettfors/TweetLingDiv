@@ -72,7 +72,6 @@ df %>%
 # in 2012, there were only 22390 tweets -> unreliable
 
 ## how does the number of tweets vary by continent and year?
-
 df %>%
   group_by(continent, year) %>%
   summarise(n_tweets = sum(n_tweets)) %>%

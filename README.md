@@ -19,6 +19,28 @@ We have developed an Shiny Dashboard to allow easy exploration of data. Run app.
 If you use the data, please cite:
 Essfors, H. (2026). TweetLingDiv [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.19332457
 
+### Environment setup
+
+This repository uses a Python virtual environment (`requirements.txt`) for the data extraction pipeline from the UNT API and `renv` (`renv.lock`) for all R processing, analysis, and the Shiny dashboard.
+
+#### Python (data extraction)
+Using Python 3.10. From the repository root, create a virtual environment and install the pinned dependencies:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate        # On Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+#### R (`renv`)
+Using R 4.5.2. Open the project in RStudio via `TweetLingDiv.Rproj` (or start R from the repository root so `.Rprofile` activates `renv`), then restore the exact package versions from `renv.lock`:
+
+```r
+renv::restore()
+```
+
+If `renv` is not installed yet, install it first with `install.packages("renv")` before running `renv::restore()`.
+
 ### Dataset creation
 
 To recreate the dataset, files are run in the following order:

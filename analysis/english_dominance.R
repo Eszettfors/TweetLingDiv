@@ -3,7 +3,7 @@ library(scales)
 source("functions.R")
 library(lme4)
 
-# this script seeks to assess if the dominance of english on twitter has been going down.
+# this script seeks to assess if the dominance of english on twitter has been going decreasing.
 
 language_distribution_line()
 
@@ -32,7 +32,6 @@ df_eng %>%
   summarize(n = n()) %>%
   ggplot(aes(x = n)) +
   geom_histogram()
-
 
 
 # if only one data point, nothing can be done
@@ -91,6 +90,13 @@ df_eng %>%
   ggplot(aes(y = percent, x = year)) + 
   geom_point() +
   geom_smooth(method = "lm")
+
+df_eng %>%
+  ggplot(aes(y = percent, x = year, colour = country_name)) + 
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) + 
+  theme(legend.position = "none")
+
 
 # global model
 mdl_global = lm(data = df_eng, log(percent) ~ year)

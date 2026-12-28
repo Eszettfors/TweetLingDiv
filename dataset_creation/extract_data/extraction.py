@@ -9,10 +9,10 @@ import os
 # this script loops through all countries, languages and years and extracts the number of tweets, storing it in a 
 # pandas dataframe. The pandas dataframe is then exported as .csv
 
-data_path = "/data/processed"
-countries = pd.read_csv("/data/processed/country_codes.csv")
-languages = pd.read_csv("/data/processed/language_codes.csv")
-country_data_path = "/data/country_data/"
+data_path = "data/processed"
+countries = pd.read_csv("data/processed/country_codes.csv")
+languages = pd.read_csv("data/processed/language_codes.csv")
+country_data_path = "data/country_data/"
 
 
 # fix namibia
@@ -35,9 +35,9 @@ years = [str(year) for year in range(2012, 2022)]
 """
 
 # general test case
-#test_country = ["SE", "AT"]
-#test_langs = ["sv", "de", "en"]
-#test_years = ["2018", "2019"]
+test_country = ["SE", "AT"]
+test_langs = ["sv", "de", "en"]
+test_years = ["2018", "2019"]
 
 def get_n_tweets_sequental(countries = country_list, languages = language_list, years = years):
     """
@@ -64,7 +64,7 @@ def get_n_tweets_sequental(countries = country_list, languages = language_list, 
     print("done, it took " + str(ttot) + " seconds")
     return(full_dict)
 
-#get_n_tweets_sequental(test_country, test_langs, test_years)
+get_n_tweets_sequental(test_country, test_langs, test_years)
 #get_n_tweets_sequental(["SE"], ["sv"], ["2018", "2019"])
 
 #utils.get_n_tweets_tweet_loc("SE", "sv", "2018")
@@ -105,6 +105,8 @@ def get_n_tweets_parallel(countries, languages, years):
     t2 = time.time()
     print(f"it took {t2 - t1:.2f} seconds")
     return full_dict, t2 - t1
+
+get_n_tweets_parallel(test_country, test_langs, test_years)
 
 def export_one_country(country, languages = language_list, years = years):
     """

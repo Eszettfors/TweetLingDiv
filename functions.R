@@ -4,6 +4,7 @@ library(rnaturalearthdata)
 library(sf)
 library(ggrepel)
 library(treemapify)
+library(scales)
 
 # this script aims to give a first description of the data collected
 # read data
