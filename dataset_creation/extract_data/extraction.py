@@ -65,9 +65,6 @@ def get_n_tweets_sequental(countries = country_list, languages = language_list, 
     return(full_dict)
 
 get_n_tweets_sequental(test_country, test_langs, test_years)
-#get_n_tweets_sequental(["SE"], ["sv"], ["2018", "2019"])
-
-#utils.get_n_tweets_tweet_loc("SE", "sv", "2018")
 
 def get_n_tweets_parallel(countries, languages, years):
     """
@@ -169,37 +166,8 @@ def get_country_progress():
     progress = 100 - perc_left
     print(f'{extracted_countries_n} countries have been extracted of {total_to_extract_n}. \nThere are {missing_countries_n} countries left. \n{progress}% of all countries have been extracted')
 
-
-#get_n_tweets_sequental(test_country, test_langs, test_years)
-#test_country = ["SE"]
-#test_langs = ["sv", "de", "en"]
-#test_years = ["2018", "2019", "2020"]
-
-#get_n_tweets_parallel(test_country, test_langs, test_years)
-#full_dict = get_n_tweets_sequental(test_country, test_langs, test_years)
-
-# flatten and export
-"""
-#rows = []
-for country, years in full_dict.items():
-    for year, langs in years.items():
-        for lang, n in langs.items():
-            rows.append({
-                "country": country,
-                "year": year,
-                "language": lang,
-                "n_tweets": n
-            })
-
-# Create DataFrame
-df = pd.DataFrame(rows)
-
-# export
-df.to_csv("/Users/hannes/Projekt/Dig_ling_div_UNT/data/processed/test_data.csv", index = False)
-"""
-
-
 # run export one country for every country that has not been processed
+# this makes sure that 
 for country in get_countries_missing():
     get_country_progress()
     if len(get_countries_missing()) == 0:
