@@ -3,10 +3,7 @@ library(scales)
 source("functions.R")
 library(lme4)
 
-# this script seeks to assess if the dominance of english on twitter has been going decreasing.
-
-language_distribution_line()
-
+# this script seeks to assess if the dominance of english on twitter has been increasing or decreasing.
 
 df_eng = df %>%
   group_by(year, country_code, country_name, language_name) %>%
@@ -131,3 +128,5 @@ weighted_mean = function(est, se){
 
 weighted_mean(df_mdl$estimate, df_mdl$std_error) # -0.28 is the weighted mean, still a negative effect. 
 Desc(df_mdl$estimate)
+
+# conclusion: time has a negative effect on english --> overtime, English is used less compared to competing languages from 2016 to 2021.
