@@ -134,7 +134,9 @@ df %>%
   geom_line(linetype = 1, colour = "navy", size = 1) + 
   labs(title = "Number of countries across time")
 
-# large increase in country coverage from 2013 to 2014; small dip in 1019
+# less than 50 countries with available data in 2012 and 2023
+
+# large increase in country coverage from 2013 to 2014; small dip in 2019
 
 ## how does the number of years covered vary per country?
 
@@ -244,9 +246,9 @@ df %>%
 
 # distribution of languages across macroarea
 df_language %>%
-  group_by(area) %>%
+  group_by(macroarea) %>%
   summarize(langs = n()) %>%
-  ggplot(aes(y = langs, x = area, fill = area)) + 
+  ggplot(aes(y = langs, x = macroarea, fill = macroarea)) + 
   geom_bar(stat = "identity") + 
   geom_label(aes(label = as.character(langs))) + 
   labs(title = "Distribution of languages across macroarea")
@@ -256,9 +258,9 @@ df_language %>%
 
 # distribution of tweets across macroarea
 df %>%
-  group_by(area) %>%
+  group_by(macroarea) %>%
   summarize(tweets = sum(n_tweets)) %>%
-  ggplot(aes(y = tweets, x = area, fill = area)) + 
+  ggplot(aes(y = tweets, x = macroarea, fill = macroarea)) + 
   geom_bar(stat = "identity") + 
   geom_label(aes(label = as.character(tweets))) + 
   labs(title = "Distribution of tweets across macroarea")
@@ -431,7 +433,8 @@ df_geo %>%
   geom_sf(color = "black") + 
   geom_point(data = data,
              aes(y = latitude, x = longitude,
-                 size = tweets, color = language_name))
+                 size = tweets, color = language_name)) + 
+  theme(legend.position = "none")
 
 
 
@@ -447,7 +450,8 @@ df %>%
   ggplot(aes(geometry = geometry, fill = language_name, alpha = percent)) + 
   geom_sf(color = "black") + 
   labs(title = "most common twitter language per country, percent") +
-  geom_label_repel(aes(x = mid_long, y = mid_lat, label = language_name))
+  geom_label_repel(aes(x = mid_long, y = mid_lat, label = language_name)) + 
+  theme(legend.position = "none")
 
 
 # bar plot showing the number of countries where the language is dominant
@@ -497,7 +501,8 @@ df %>%
   geom_bar(stat = 'identity') +
   labs(x = "# countries, second most common",
        y = "language") + 
-  geom_label(aes(label = n_countries))
+  geom_label(aes(label = n_countries)) + 
+  theme(legend.position = "none")
 
 
 
@@ -831,8 +836,3 @@ lang_distribution_map = function(data = df, lang, continents = unique(data$conti
 }
 
 lang_distribution_map(lang = "Japanese")
-
-# to do: create a Dashboard to allow for interaction with the data
-
-# to do: generate diversity measures.
-
