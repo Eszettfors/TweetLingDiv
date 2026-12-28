@@ -4,7 +4,7 @@ import pandas as pd
 # this file sets up two lists with countries and languages available in UNT which where extracted from the webpages HTML
 
 # define path and file names
-path = "/data/"
+path = "data/"
 country_file = "raw/countries.txt"
 language_file = "raw/languages.txt"
 
@@ -34,6 +34,10 @@ languages = set(language_list)
 # turn the sets into dataframes and export as csv
 country_df = pd.DataFrame(countries, columns=["country_code"])
 language_df = pd.DataFrame(languages, columns = ["language_code"])
+
+# sort
+country_df = country_df.sort_values(by="country_code")
+language_df = language_df.sort_values(by="language_code")
 
 country_df.to_csv(path + "/processed/country_codes.csv", index = False)
 language_df.to_csv(path + "/processed/language_codes.csv", index = False)
