@@ -8,4 +8,5 @@ data/raw/asjp_database.rds
 .venv/
 __pycache__/
 *.py[cod]
+*.log
 
