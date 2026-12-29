@@ -2,7 +2,7 @@
 
 This document describes the **TweetLingDiv** dataset (`v1`), published on Zenodo ([doi:10.5281/zenodo.19332457](https://zenodo.org/records/19332457)) and stored locally in `data/final_dataset/`.
 
-For the methodological harmonization decisions conducted to yield the final dataset, see [processing_decisions.md](processing_decisions.md).
+For the methodological details and the harmonization decisions conducted to yield the final dataset, see [processing_decisions.md](processing_decisions.md).
 
 ---
 

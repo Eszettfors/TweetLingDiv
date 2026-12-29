@@ -143,7 +143,7 @@ Where a Twitter two-letter tag corresponds to an ISO 639-3 macrolanguage or has 
 The following issues are documented as-is in `v1` and will hopefully be adressed in `v1.1`:
 
 1. **`or` → `gax` mapping**: In `data/processed/language_data.csv` and `data/final_dataset/language_data.csv`, Twitter tag `or` is mapped to `gax` (Borana-Arsi-Guji Oromo). This is an error and `or` should denote Odia/Oriya (`ori`). Users analyzing `or` should be aware of this mapping in `v1`.
-2. **Uyghur (`ug` / `uig`) `aes = 6`**: `language_data.csv` records `aes = 6` (`extinct`) for Uyghur (`uigh1240`), inherited verbatim from Glottolog v5.2.1 (`Comment: Uyghur (uig-uig) = 9 (Dormant)`).
+2. **Uyghur (`ug` / `uig`) `aes = 6`**: `language_data.csv` records `aes = 6` (`extinct`) for Uyghur (`uigh1240`), inherited verbatim from Glottolog v5.2.1.
 3. **Capitalization of `"latvian"`**: `language_name` for `lv` (`lav`) is stored in lowercase (`"latvian"`) in `language_data.csv`.
 5. **Macroarea of `"English"`**: English is assigned to a macroarea composition in Glottolog as a results of its pluricentricity. This could be problematic in downstream analysis with a macroarea focus.
 4. **Language identification**: Since we do not have access to the content of the tweets, all language labels rely on the language identification algorithm of twitter. Due to its limitations, some quite implausible language distributions are found, e.g., Estonian is widely used in Albania, which can be assumed to be due to an error in the language identification.
