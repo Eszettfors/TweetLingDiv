@@ -16,8 +16,7 @@ Detailed documentation for the `v1` release is located in `documentation/`:
 - [**Processing Decisions**](documentation/processing_decisions.md): Methodological rationale, API extraction settings, language and geography harmonizations, ASJP similarity computation, and known `v1` data issues.
 
 ### Explore the data
-In addition to the the descriptive analysis located in `analysis`
-A Shiny dashboard is included for interactive exploration of the dataset. After setting up the R environment below, launch it locally from the repository root:
+In addition to the the descriptive analysis located in `analysis`, a Shiny dashboard is included for interactive exploration of the dataset. After setting up the R environment below, launch it locally from the repository root:
 
 ```r
 shiny::runApp("app.R")
@@ -80,19 +79,21 @@ To recreate the dataset, run all scripts from the repository root in the followi
    - `dataset_creation/database_processing/asjp_processing.R`: Harmonizes ASJP 40-item Swadesh word lists with `data/final_dataset/language_data.csv` and exports `data/processed/asjp_wide.csv`.
 
 5. **Compute lexical similarities and diversity measures (R)**
-   - `dataset_creation/diversity_measures/generate_similarities.R`: Computes the 70 × 70 pairwise lexical similarity matrix from ASJP word lists (via `asjp_get_similarity.R`) and exports `data/final_dataset/lexical_similarity_matrix.rds`.
+   - `dataset_creation/diversity_measures/generate_similarities.R`: Computes the 70 × 70 pairwise lexical similarity matrix from ASJP word lists (via `asjp_get_similarity.R`) and exports `data/provessed/lexical_similarity_matrix.rds`.
    - `dataset_creation/diversity_measures/generate_diversity_measures.R`: Calculates naive and similarity-sensitive (lexical) Leinster–Cobbold diversity measures ($q = 0, 1, 2$) per country-year and exports `data/final_dataset/diversity_measures.csv`.
 
 ### References
-- **UNT Geotagged Tweet Archive**: Yunhe Feng, Zexuan Meng, Colton Clemmer, Heng Fan, and Yan Huang. 2023. Data and Resources Paper: A Multi-granularity Decade-Long Geo-Tagged Twitter Dataset for Spatial Computing. In Proceedings of the 31st ACM International Conference on Advances in Geographic Information Systems (SIGSPATIAL '23). Association for Computing Machinery, New York, NY, USA, Article 104, 1–4. https://doi.org/10.1145/3589132.3625654, https://sigspatial.yunhefeng.me/
+- **UNT Geotagged Tweet Archive**: Yunhe Feng, Zexuan Meng, Colton Clemmer, Heng Fan, and Yan Huang. (2023). Data and Resources Paper: A Multi-granularity Decade-Long Geo-Tagged Twitter Dataset for Spatial Computing. In Proceedings of the 31st ACM International Conference on Advances in Geographic Information Systems (SIGSPATIAL '23). Association for Computing Machinery, New York, NY, USA, Article 104, 1–4. https://doi.org/10.1145/3589132.3625654, https://sigspatial.yunhefeng.me/
+
 - **Glottolog CLDF v5.2.1**: Harald Hammarström, Robert Forkel, Martin Haspelmath, & Sebastian Bank. (2025). glottolog/glottolog: Glottolog database 5.2.1 (Version v5.2.1) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.15640155 
 
 - **ASJP v21 (Lexibank CLDF)**: Wichmann, Søren, Eric W. Holman, Cecil H. Brown, Matthew S. Dryer, and Qibin Ran (eds.). 2025. The ASJP Database (version 21). https://zenodo.org/records/16736409
 
 - **Natural Earth**: Massicotte P, South A (2026). rnaturalearth: World Map Data from Natural Earth. R package version 1.2.0.9000, https://docs.ropensci.org/rnaturalearth/.
 
-- **Diversity Framework**: Leinster, T., & Cobbold, C. A. (2012). Measuring diversity: the importance of species similarity. Ecology, 93(3), 477–489.
-Essfors, H. (2025). Global linguistic diversity-adapting the leinster-cobbold framework from ecology for humanities research. Anthology of Computers and the Humanities, 3, 637-653.
+- **Diversity Framework**:
+1. Leinster, T., & Cobbold, C. A. (2012). Measuring diversity: the importance of species similarity. Ecology, 93(3), 477–489.
+2. Essfors, H. (2025). Global linguistic diversity-adapting the leinster-cobbold framework from ecology for humanities research. Anthology of Computers and the Humanities, 3, 637-653.
 
 
 ### GenAI disclosure
