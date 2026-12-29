@@ -22,14 +22,12 @@ df_geo = df_geo %>%
   group_by(iso_a2_eh) %>%
   summarize(geometry = first(geometry))
 
-
 mid_cords = st_coordinates(st_point_on_surface(df_geo$geometry))
 df_geo$mid_long = mid_cords[,1]
 df_geo$mid_lat = mid_cords[,2]
 
 # theme
 theme_set(theme_bw())
-
 
 # join datasets
 df = df_tweets %>%
@@ -38,7 +36,6 @@ df = df_tweets %>%
 
 df_diversity = df_diversity %>%
   left_join(df_country, join_by(country_code))
-
 
 # fix namibia
 df = df %>%
@@ -49,7 +46,6 @@ df_diversity = df_diversity %>%
                                   TRUE ~ country_code))
 
 
-# generate a similarity matrix based on the languages
 
 ##### functions #####
 
@@ -110,7 +106,6 @@ most_common_tweets_map = function(data = df, years = min(data$year):max(data$yea
   data = data %>%
     filter(continent %in% continents)
   
-  
   # aggregate
   data_agg = data %>%
     group_by(country_code, language_code) %>%
@@ -120,7 +115,6 @@ most_common_tweets_map = function(data = df, years = min(data$year):max(data$yea
     group_by(country_code) %>%
     mutate(rank_percent = rank(-percent)) %>%
     filter(rank_percent < 2)
-  
   
   # join with geo and plot map
   data_plot = data_agg %>%
@@ -138,9 +132,7 @@ most_common_tweets_map = function(data = df, years = min(data$year):max(data$yea
       ggplot(aes(geometry = geometry, fill = language_name, alpha = percent)) +
       geom_sf(color = "black") + 
       labs(title = paste("Most common tweet language,", min(years), "-", max(years)))
-  }
-  
-  
+  }  
 }
 
 
@@ -173,8 +165,8 @@ language_distribution_bar = function(data = df, country = "world", years = min(d
     
     
   }
-  else{# one or more country was supplied, applying logic to plot countries
-    
+  else{
+    # one or more country was supplied, applying logic to plot countries
     data = data %>%
       filter(year %in% years) %>%
       filter(country_name %in% country) %>%
@@ -272,8 +264,6 @@ language_distribution_line = function(data = df, country = "world", langs = "all
       summarize(max_percent = max(percent),
                 year_max = first(year))
     
-    
-    
     data %>%
       ggplot(aes(y = percent, x = year, fill = language_name, color = language_name)) +
       geom_point() + 
@@ -287,10 +277,10 @@ language_distribution_line = function(data = df, country = "world", langs = "all
   }
 }
 
-#### a function that takes a country and returns a pie chart indicating the top most tweeted languages
 
 top_langs_pie = function(data = df, country = "world", years = min(data$year):max(data$year)){
-  
+  # a function that takes a country and returns a pie chart indicating the top most tweeted languages
+
   if(length(country) == 1 && country == "world"){
     # only filter years
     data = data %>%
@@ -420,7 +410,6 @@ subset_and_reorder = function(matrix, labels){
   
   return(matrix)
 }
-
 
 get_shannon_diversity = function(langs, tweets, sim_m){
   # calculates diversity for q = 1 ergo shannon given a vector with proportions
@@ -563,8 +552,6 @@ get_country_comparison_country_ts = function(data = df_diversity, country = c("A
     labs(title = paste0("Diveristy time series, ", rlang::as_name(diversity_measure)))
   
 }
-
-#### for the app #####
 
 
 

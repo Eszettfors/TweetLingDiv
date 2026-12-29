@@ -9,21 +9,19 @@ library(ggrepel)
 library(treemapify)
 library(colorspace)
 library(plotly)
+library(scales)
 
 
 # set theme
 theme_set(theme_bw())
 
-
 # this is a shiny app which allows us to visualize the twitter
-# and diversity data derived from the UNT geotweet archive
-
+# and diversity data in tweetlingdiv
 
 # first tab: map of languages showing the most twitter languages
 # allow the selection of year, measure -> impact the map
 # clicking a country shows the distribution of languages in that country
 # selecting a list number of countries draws a line plot showing their diversity across time according to the selected measure. 
-# select a language and gets its distribution
 
 
 # read data ######
@@ -32,8 +30,7 @@ df_language = read_csv("data/final_dataset/language_data.csv")
 df_country = read_csv("data/final_dataset/country_data.csv")
 df_diversity = read_csv("data/final_dataset/diversity_measures.csv")
 df_geo = ne_countries(scale = "large")
-sim_m = read_rds("data/final_dataset/lexical_similarity_matrix.rds")
-
+sim_m = read_rds("data/processed/lexical_similarity_matrix.rds")
 
 # set up geo
 df_geo = df_geo %>%
@@ -146,7 +143,7 @@ get_languages_global = function(data = df_tweets, y = 2021) {
     arrange(desc(Tweets))
   return(langs)
 }
-get_languages_global()
+#get_languages_global()
 
 get_languages_by_continent = function(data = df_tweets, continents, y = 2021) {
   # summarizes languages on a continent according to speakers
@@ -191,8 +188,7 @@ get_diversity_ts = function(data = df_diversity, country = "Austria", measure = 
   
 }
 
-get_diversity_ts()
-
+#get_diversity_ts()
 
 get_treemap = function(data = df_tweets, country = c("Austria"), y = "2021") {
   
@@ -220,7 +216,7 @@ get_treemap = function(data = df_tweets, country = c("Austria"), y = "2021") {
   return(p)
   
 }  
-get_treemap()
+#get_treemap()
 
 get_top_10_langs_ts = function(data = df_tweets, country = "Austria") {
   
@@ -262,7 +258,7 @@ get_top_10_langs_ts = function(data = df_tweets, country = "Austria") {
     labs(fill = "Language")
 }
 
-get_top_10_langs_ts(data = df_tweets)
+#get_top_10_langs_ts(data = df_tweets)
 
 # add percentage and most spoken language
 

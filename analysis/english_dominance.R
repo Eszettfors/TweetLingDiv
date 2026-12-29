@@ -23,7 +23,7 @@ df_eng = df_eng %>%
 Desc(df_eng$n_tweets_tot)
 Desc(df_eng$percent)
 
-#
+# historgram
 df_eng %>%
   group_by(country_name) %>%
   summarize(n = n()) %>%
@@ -41,7 +41,6 @@ df_eng = df_eng %>%
   filter(!country_name %in% filtered_countries)
 
 # metric: delta_eng = difference in percent between 2016 and 2021
-
 df_eng_change = df_eng %>%
   filter(year %in% c(2016, 2021)) %>%
   group_by(country_code, country_name) %>%
@@ -129,4 +128,4 @@ weighted_mean = function(est, se){
 weighted_mean(df_mdl$estimate, df_mdl$std_error) # -0.28 is the weighted mean, still a negative effect. 
 Desc(df_mdl$estimate)
 
-# conclusion: time has a negative effect on english --> overtime, English is used less compared to competing languages from 2016 to 2021.
+# conclusion: time has a negative effect on english --> overtime, English is used less compared to competing languages from 2016 to 2021.s

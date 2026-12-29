@@ -51,13 +51,13 @@ get_country_comparison_country_ts(measure = div_q_2, country = c("Denmark", "Nor
 
 # correlations
 df_diversity %>%
-  select(!c(country_code, country_name, continent, year)) %>%
+  select(c(richness, exp_shannon, inv_simpson, div_q_0, div_q_1, div_q_2)) %>%
   ggpairs()
 
 # filter to (countries,years) with more than 200 tweets
 df_diversity %>%
   filter(tot_tweets > 100) %>%
-  select(!c(country_code, country_name, continent, year)) %>%
+  select(c(richness, exp_shannon, inv_simpson, div_q_0, div_q_1, div_q_2)) %>%
   ggpairs()
 # with the filter, richness lacks tails
 

@@ -29,7 +29,6 @@ df_geo$mid_lat = mid_cords[,2]
 # theme
 theme_set(theme_bw())
 
-
 # join datasets
 df = df_tweets %>%
   left_join(df_language, join_by(language_code)) %>%
@@ -69,7 +68,7 @@ df %>%
 # there is a peak at 2016 and then it falls. There is an abnormality at 2019 but it is coherent with the finding in release paper: https://yunhefeng.me/material/SIGSPATIAL-2023.pdf 
 # (the feature of tagging tweets exactly were discontinued in 2019)3
 
-# in 2012, there were only 22390 tweets -> unreliable
+# in 2012, there were only 22390 tweets
 
 ## how does the number of tweets vary by continent and year?
 df %>%
@@ -237,10 +236,7 @@ df %>%
   geom_histogram() + 
   facet_wrap(~continent,
              scale = "free")
-
 # heavy right tail distribution of tweets everywhere
-
-
 
 #### languages ######
 
@@ -414,7 +410,8 @@ df_geo %>%
   geom_sf(color = "black") + 
   geom_point(data = data,
               aes(y = latitude, x = longitude,
-                  size = tweets, color = language_name))
+                  size = tweets, color = language_name)) + 
+  theme(legend.position = "none")
 
 
 data = df %>%
@@ -603,8 +600,6 @@ most_common_tweets_map = function(data = df, years = min(data$year):max(data$yea
 }
 
 most_common_tweets_map(years = 2012:2021, continent = "Africa", labels = TRUE)
-top_langs_pie("Angola")
-
 
 language_distribution_bar = function(data = df, country = "world", years = min(data$year):max(data$year)){
   # this function takes a country or vector of countries and range of years and displays the distribution of languages according

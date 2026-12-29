@@ -13,7 +13,6 @@ df_country = df_country %>%
   mutate(country_code = case_when(is.na(country_code) ~ "NA",
                                   TRUE ~ country_code))
 
-
 # extract relevant data
 df_geo = df_geo %>%
   select(iso_a2_eh, iso_a3_eh, name, continent, region_wb, income_grp) %>%
