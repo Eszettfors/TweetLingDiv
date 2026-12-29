@@ -14,4 +14,4 @@ langs = df_language %>%
 sim_m = get_ldn_sim_matrix(langs)
 
 # write matrix as rds
-write_rds(sim_m, "data/final_dataset/lexical_similarity_matrix.rds")
+write_rds(sim_m, "data/processed/lexical_similarity_matrix.rds")
